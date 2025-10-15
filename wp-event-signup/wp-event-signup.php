@@ -53,6 +53,11 @@ add_action( 'plugins_loaded', function() {
     }
 
     // Wire admin edit handlers (ensure class exists before hooking)
+    if ( is_admin() && class_exists( '\\EventSignup\\Admin\\RegistrationsList' ) ) {
+        add_action( 'admin_enqueue_scripts', array( '\\EventSignup\\Admin\\RegistrationsList', 'enqueue_assets' ) );
+    }
+
+    // Wire admin edit handlers (ensure class exists before hooking)
     if ( is_admin() && class_exists( '\\EventSignup\\Admin\\EventEditScreen' ) ) {
         // meta boxes and save handlers for the event edit screen
         add_action( 'add_meta_boxes', array( '\\EventSignup\\Admin\\EventEditScreen', 'add_meta_boxes' ) );
@@ -91,9 +96,9 @@ if ( ! class_exists( '\\EventSignup\\FallbackPlugin' ) ) {
         }
         public function register_post_types() {
             $labels = array(
-                'name' => __( 'Events', 'wp-event-signup' ),
-                'singular_name' => __( 'Event', 'wp-event-signup' ),
-                'menu_name' => __( 'Events', 'wp-event-signup' ),
+                'name' => __( 'Event Forms', 'wp-event-signup' ),
+                'singular_name' => __( 'Event Form', 'wp-event-signup' ),
+                'menu_name' => __( 'Event Forms', 'wp-event-signup' ),
             );
             $args = array(
                 'labels' => $labels,

@@ -12,6 +12,7 @@ services:
     volumes:
       - wordpress:/var/www/html
       - ./wp-event-signup:/var/www/html/wp-content/plugins/wp-event-signup
+      - ./nocturnus-page:/var/www/html/wp-content/themes/nocturnus-page
 
   db:
     image: mysql:8.0

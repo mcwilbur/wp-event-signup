@@ -20,16 +20,27 @@
             e.preventDefault();
             var $form = $(this);
             var $msg = $form.find('.wes-form-message');
-            var formData = $form.serializeArray();
-            formData.push({ name: 'action', value: 'es_register' });
-            // include the nonce if WP localized it
-            if (typeof WES_FRONTEND !== 'undefined' && WES_FRONTEND.nonce) {
-                // if a nonce field already exists we don't need to add
+
+            // client-side check: ensure no selected ticket is already marked sold-out
+            var soldOutSelected = [];
+            $form.find('input[name="ticket_key"], input[name="ticket_keys[]"]').filter(':checked').each(function () {
+                var $inp = $(this);
+                var sold = $inp.data('soldout');
+                var remaining = $inp.data('remaining');
+                if (sold === '1' || sold === 1 || (typeof remaining !== 'undefined' && remaining !== '' && parseInt(remaining, 10) <= 0)) {
+                    soldOutSelected.push($inp.val());
+                }
+            });
+
+            if (soldOutSelected.length > 0) {
+                $msg.attr('aria-hidden', 'false').text(WES_FRONTEND.i18n.sold_out || 'One or more selected tickets are sold out. Please adjust your selection.');
+                return;
             }
 
+            var formData = $form.serializeArray();
+            formData.push({ name: 'action', value: 'es_register' });
 
             $msg.attr('aria-hidden', 'false').text(WES_FRONTEND.i18n.sending);
-
 
             $.post(WES_FRONTEND.ajax_url, $.param(formData), function (resp) {
                 if (resp && resp.success) {

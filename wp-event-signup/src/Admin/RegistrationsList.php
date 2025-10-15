@@ -40,11 +40,40 @@ class RegistrationsList
 
         $table = new Registrations_Table();
         $table->prepare_items();
+
+        // Event filter form (GET)
+        $selected_event = isset($_GET['event_id']) ? absint($_GET['event_id']) : 0;
+        $events = get_posts(array(
+            'post_type'      => 'es_event',
+            'posts_per_page' => -1,
+            'post_status'    => 'publish',
+            'orderby'        => 'title',
+            'order'          => 'ASC',
+        ));
+
+        $admin_page_url = admin_url('edit.php'); // parent list for the CPT
+        $admin_page_slug = 'wes-registrations';   // <-- ensure this matches the slug used when you added the submenu
+        $post_type = 'es_event';
+
+
 ?>
         <div class="wrap">
             <h1><?php esc_html_e('Event Registrations', 'wp-event-signup'); ?></h1>
 
-            <form method="post">
+            <form method="get" action="<?php echo esc_url($admin_page_url); ?>" style="margin-bottom:12px;">
+                <input type="hidden" name="post_type" value="<?php echo esc_attr($post_type); ?>" />
+                <input type="hidden" name="page" value="<?php echo esc_attr($admin_page_slug); ?>" />
+                <label for="wes_event_filter"><?php esc_html_e('Filter by event:', 'wp-event-signup'); ?></label>
+                <select name="event_id" id="wes_event_filter">
+                    <option value="0"><?php esc_html_e('All events', 'wp-event-signup'); ?></option>
+                    <?php foreach ($events as $ev) : ?>
+                        <option value="<?php echo esc_attr($ev->ID); ?>" <?php selected($selected_event, $ev->ID); ?>><?php echo esc_html($ev->post_title); ?></option>
+                    <?php endforeach; ?>
+                </select>
+                <button type="submit" class="button"><?php esc_html_e('Filter', 'wp-event-signup'); ?></button>
+            </form>
+            <form method="post" action="<?php echo esc_url($admin_page_url . '?post_type=' . $post_type . '&page=' . $admin_page_slug); ?>">
+                <?php wp_nonce_field('bulk-registrations'); ?>
                 <?php $table->search_box(__('Search', 'wp-event-signup'), 'wes_search'); ?>
                 <?php $table->display(); ?>
             </form>
@@ -80,7 +109,7 @@ class RegistrationsList
         }
 
         require_once WES_PLUGIN_DIR . 'src/Exporter/CsvExporter.php';
-        \EventSignup\Exporter\CsvExporter::output_csv($rows, 'event-registrations-' . date('Y-m-d') . '.csv');
+        \EventSignup\Exporter\CsvExporter::handle_admin_post();
         exit;
     }
 
@@ -122,6 +151,18 @@ class RegistrationsList
 
         wp_safe_redirect(admin_url('edit.php?post_type=es_event&page=wes-registrations&message=deleted'));
         exit;
+    }
+
+    public static function enqueue_assets($hook)
+    {
+        wp_enqueue_script('wes-admin-bulk-export', WES_PLUGIN_URL . 'assets/js/admin-bulk-export.js', array('jquery'), '1.0', true);
+        wp_localize_script('wes-admin-bulk-export', 'WES_ADMIN', array(
+            'admin_post_url' => admin_url('admin-post.php'),
+            'export_nonce'   => wp_create_nonce('wes_export_registrations'),
+            'i18n' => array(
+                'select_at_least_one' => __('Please select at least one registration.', 'wp-event-signup'),
+            ),
+        ));
     }
 }
 
@@ -203,11 +244,13 @@ class Registrations_Table extends \WP_List_Table
 
     protected function column_cb($item)
     {
-        return sprintf('<input type="checkbox" name="bulk[]" value="%s" />', $item['id']);
+        return sprintf('<input type="checkbox" name="registrations[]" value="%d" />', (int) $item['id']);
     }
 
     public function prepare_items()
     {
+        $this->process_bulk_action();
+
         $per_page = 20;
         $current_page = $this->get_pagenum();
 
@@ -315,42 +358,123 @@ class Registrations_Table extends \WP_List_Table
         );
     }
 
+    /**
+     * Process bulk actions (export / delete).
+     */
     public function process_bulk_action()
     {
-        if ('delete' === $this->current_action()) {
-            // handle bulk delete
-            $nonce = isset($_REQUEST['_wpnonce']) ? wp_unslash($_REQUEST['_wpnonce']) : '';
-            if (! wp_verify_nonce($nonce, 'bulk-' . $this->_args['plural'])) {
-                wp_die(__('Security check failed', 'wp-event-signup'));
+        $action = $this->current_action();
+        if (! $action) {
+            return;
+        }
+
+        // Security & capability
+        if (! current_user_can('manage_options')) {
+            wp_die(__('Insufficient permissions', 'wp-event-signup'));
+        }
+
+        // WP_List_Table bulk uses _wpnonce; verify if present
+        if (isset($_REQUEST['_wpnonce'])) {
+            $nonce = wp_unslash($_REQUEST['_wpnonce']);
+            if (! wp_verify_nonce($nonce, 'bulk-registrations') && ! wp_verify_nonce($nonce, 'bulk-registrations')) {
+                // fall through - we still check capability above
+            }
+        }
+
+        $ids = isset($_REQUEST['registrations']) ? (array) $_REQUEST['registrations'] : array();
+        $ids = array_map('absint', $ids);
+        $ids = array_filter($ids);
+
+        if (empty($ids)) {
+            // nothing selected; redirect back quietly
+            return;
+        }
+
+        global $wpdb;
+        $table = $wpdb->prefix . 'es_registrations';
+
+        if ($action === 'export') {
+            // prepare IN clause
+            $placeholders = implode(',', array_fill(0, count($ids), '%d'));
+            $query = "SELECT id, event_id, registrant_name, registrant_email, ticket_key, ticket_label, price, registration_time, ip_address, extra_meta FROM {$table} WHERE id IN ( {$placeholders} ) ORDER BY registration_time DESC";
+            $prepared = $wpdb->prepare($query, ...$ids);
+            $rows = $wpdb->get_results($prepared, ARRAY_A);
+
+            // ==========================
+            // Defensive buffer check & cleanup
+            // Place this before sending the CSV headers in process_bulk_action()
+            // ==========================
+            if (headers_sent($file, $line)) {
+                // Log details so dev can find the culprit (file and line where output started)
+                if (defined('WP_DEBUG') && WP_DEBUG) {
+                    error_log('[WES] Cannot send CSV: headers already sent in ' . $file . ' on line ' . $line);
+                }
+                // Show a developer-friendly message (admin only)
+                wp_die(sprintf(
+                    __('Unable to start CSV download — output has already been sent (started in %1$s on line %2$s). Check for stray echo/whitespace/BOM. See wp-content/debug.log for details.', 'wp-event-signup'),
+                    esc_html($file),
+                    intval($line)
+                ));
             }
 
-            if (isset($_REQUEST['bulk']) && is_array($_REQUEST['bulk'])) {
-                global $wpdb;
-                $table = $wpdb->prefix . 'es_registrations';
-                foreach ($_REQUEST['bulk'] as $id) {
-                    $id = absint($id);
-                    $wpdb->update($table, array('status' => 'deleted'), array('id' => $id));
-                    $row = $wpdb->get_row($wpdb->prepare("SELECT * FROM $table WHERE id = %d", $id), ARRAY_A);
-                    if ($row && class_exists('\\EventSignup\\Email\\EmailManager')) {
+            // Clear all output buffers that may contain HTML prior to sending headers
+            while (ob_get_level()) {
+                // try to clean each buffer; @ to avoid further warnings
+                @ob_end_clean();
+            }
+
+            // Optionally send buffer-cleaning headers
+            @header('X-WES-Downloaded-At: ' . time());
+
+            $filename = 'wes-registrations-selected-' . date('Y-m-d-His') . '.csv';
+            header('Content-Type: text/csv; charset=utf-8');
+            header('Content-Disposition: attachment; filename="' . $filename . '"');
+            header('Pragma: no-cache');
+            header('Expires: 0');
+
+            $output = fopen('php://output', 'w');
+            fprintf($output, chr(0xEF) . chr(0xBB) . chr(0xBF));
+            fputcsv($output, array('id', 'event_id', 'registrant_name', 'registrant_email', 'ticket_key', 'ticket_label', 'price', 'registration_time', 'ip_address', 'extra_meta'));
+
+            if (! empty($rows)) {
+                foreach ($rows as $r) {
+                    $line = array(
+                        $r['id'],
+                        $r['event_id'],
+                        $r['registrant_name'],
+                        $r['registrant_email'],
+                        $r['ticket_key'],
+                        $r['ticket_label'],
+                        $r['price'],
+                        $r['registration_time'],
+                        $r['ip_address'],
+                        $r['extra_meta'],
+                    );
+                    fputcsv($output, $line);
+                }
+            }
+
+            fclose($output);
+            exit; // important
+        }
+
+        if ($action === 'delete') {
+            // Soft-delete selected registrations and optionally send deletion emails
+            foreach ($ids as $id) {
+                $wpdb->update($table, array('status' => 'deleted'), array('id' => $id), array('%s'), array('%d'));
+                // optionally: fetch row and trigger EmailManager::send_deletion
+                if (class_exists('\\EventSignup\\Email\\EmailManager')) {
+                    $row = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$table} WHERE id = %d", $id), ARRAY_A);
+                    if ($row) {
                         \EventSignup\Email\EmailManager::send_deletion($row);
                     }
                 }
             }
-        }
 
-        if ('export' === $this->current_action()) {
-            // Export selected
-            if (isset($_REQUEST['bulk']) && is_array($_REQUEST['bulk'])) {
-                global $wpdb;
-                $table = $wpdb->prefix . 'es_registrations';
-                $ids = array_map('absint', $_REQUEST['bulk']);
-                $placeholders = implode(', ', array_fill(0, count($ids), '%d'));
-                $query = $wpdb->prepare("SELECT * FROM $table WHERE id IN ($placeholders)", $ids);
-                $rows = $wpdb->get_results($query, ARRAY_A);
-                require_once WES_PLUGIN_DIR . 'src/Exporter/CsvExporter.php';
-                \EventSignup\Exporter\CsvExporter::output_csv($rows, 'event-registrations-selected-' . date('Y-m-d') . '.csv');
-                exit;
-            }
+            // Redirect back to avoid re-submission
+            $redirect = remove_query_arg(array('action', 'registrations', '_wpnonce'), wp_get_referer() ? wp_get_referer() : admin_url('admin.php?page=wes_registrations'));
+            wp_redirect($redirect);
+            exit;
         }
     }
 

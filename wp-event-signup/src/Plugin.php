@@ -37,6 +37,9 @@ if (! class_exists('\\EventSignup\\Plugin')) {
 
             add_action( 'rest_api_init', array( new \EventSignup\Api\RestEndpoints(), 'register_routes' ) );
 
+            \EventSignup\Exporter\CsvExporter::register_hooks();
+
+
 
             // Admin: register the Registrations submenu (only in admin)
             if (is_admin()) {

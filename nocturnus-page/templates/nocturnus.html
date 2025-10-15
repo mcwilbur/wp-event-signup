@@ -1,0 +1,938 @@
+<!-- wp:html -->
+
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">NG</div>
+      <div>
+        <h1>Nocturnus Games</h1>
+        <p>15 novembre — RLC Totem, Sion — Marathon 24h</p>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="lang-toggle" id="langToggle">FR / EN</button>
+    </div>
+  </header>
+
+  <!-- SVGs -->
+
+  <svg style="display: none;" version="1.0" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
+    xmlns:xlink="http://www.w3.org/1999/xlink" width="16" height="16" viewBox="0 0 64 64"
+    enable-background="new 0 0 64 64" xml:space="preserve">
+    <defs>
+      <symbol id="icon-clock" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="4" stroke-miterlimit="10" />
+        <path fill="none" stroke="currentColor" stroke-width="4" stroke-miterlimit="10" d="M32,12v20l12,6" />
+
+      </symbol>
+      <symbol id="icon-ticket" viewBox="0 0 64 64">
+        <g>
+          <path fill="none" stroke="currentColor" stroke-width="4" stroke-miterlimit="10" d="M57,18c-1.504,1.504-2.705,2-5,2
+		c-4.59,0-8-3.41-8-8c0-2.295,0.496-3.496,2-5l-6-6L1,40l6,6c1.504-1.504,2.705-2,5-2c4.59,0,8,3.41,8,8c0,2.295-0.496,3.496-2,5
+		l6,6l39-39L57,18z" />
+          <line fill="none" stroke="currentColor" stroke-width="4" stroke-miterlimit="10" x1="26" y1="15" x2="30"
+            y2="19" />
+          <line fill="none" stroke="currentColor" stroke-width="4" stroke-miterlimit="10" x1="45" y1="34" x2="49"
+            y2="38" />
+        </g>
+        <line fill="none" stroke="currentColor" stroke-width="4" stroke-miterlimit="10" x1="32" y1="21" x2="36"
+          y2="25" />
+        <line fill="none" stroke="currentColor" stroke-width="4" stroke-miterlimit="10" x1="39" y1="28" x2="43"
+          y2="32" />
+      </symbol>
+      <symbol id="icon-people" viewBox="0 0 22 22">
+        <path
+          d="M.221 16.268a15.064 15.064 0 0 0 1.789 1.9C2.008 18.111 2 18.057 2 18a5.029 5.029 0 0 1 3.233-4.678 1 1 0 0 0 .175-1.784A2.968 2.968 0 0 1 4 9a2.988 2.988 0 0 1 5.022-2.2 5.951 5.951 0 0 1 2.022-.715 4.994 4.994 0 1 0-7.913 6.085 7.07 7.07 0 0 0-2.91 4.098zM23.779 16.268a7.07 7.07 0 0 0-2.91-4.1 4.994 4.994 0 1 0-7.913-6.086 5.949 5.949 0 0 1 2.022.715 2.993 2.993 0 1 1 3.614 4.74 1 1 0 0 0 .175 1.784A5.029 5.029 0 0 1 22 18c0 .057-.008.111-.01.167a15.065 15.065 0 0 0 1.789-1.899z" />
+        <path
+          d="M18.954 20.284a7.051 7.051 0 0 0-3.085-5.114A4.956 4.956 0 0 0 17 12a5 5 0 1 0-8.869 3.17 7.051 7.051 0 0 0-3.085 5.114 14.923 14.923 0 0 0 1.968.849C7.012 21.088 7 21.046 7 21a5.031 5.031 0 0 1 3.233-4.678 1 1 0 0 0 .175-1.785A2.964 2.964 0 0 1 9 12a3 3 0 1 1 6 0 2.964 2.964 0 0 1-1.408 2.537 1 1 0 0 0 .175 1.785A5.031 5.031 0 0 1 17 21c0 .046-.012.088-.013.133a14.919 14.919 0 0 0 1.967-.849z" />
+      </symbol>
+      <symbol id="icon-web" viewBox="0 0 22 22">
+
+        <path
+          d="M3.51211712,15 L8.17190229,15 C8.05949197,14.0523506 8,13.0444554 8,12 C8,10.9555446 8.05949197,9.94764942 8.17190229,9 L3.51211712,9 C3.18046266,9.93833678 3,10.9480937 3,12 C3,13.0519063 3.18046266,14.0616632 3.51211712,15 L3.51211712,15 Z M3.93551965,16 C5.12590433,18.3953444 7.35207678,20.1851177 10.0280093,20.783292 C9.24889451,19.7227751 8.65216136,18.0371362 8.31375067,16 L3.93551965,16 L3.93551965,16 Z M20.4878829,15 C20.8195373,14.0616632 21,13.0519063 21,12 C21,10.9480937 20.8195373,9.93833678 20.4878829,9 L15.8280977,9 C15.940508,9.94764942 16,10.9555446 16,12 C16,13.0444554 15.940508,14.0523506 15.8280977,15 L20.4878829,15 L20.4878829,15 Z M20.0644804,16 L15.6862493,16 C15.3478386,18.0371362 14.7511055,19.7227751 13.9719907,20.783292 C16.6479232,20.1851177 18.8740957,18.3953444 20.0644804,16 L20.0644804,16 Z M9.18440269,15 L14.8155973,15 C14.9340177,14.0623882 15,13.0528256 15,12 C15,10.9471744 14.9340177,9.93761183 14.8155973,9 L9.18440269,9 C9.06598229,9.93761183 9,10.9471744 9,12 C9,13.0528256 9.06598229,14.0623882 9.18440269,15 L9.18440269,15 Z M9.3349823,16 C9.85717082,18.9678295 10.9180729,21 12,21 C13.0819271,21 14.1428292,18.9678295 14.6650177,16 L9.3349823,16 L9.3349823,16 Z M3.93551965,8 L8.31375067,8 C8.65216136,5.96286383 9.24889451,4.27722486 10.0280093,3.21670804 C7.35207678,3.81488234 5.12590433,5.60465556 3.93551965,8 L3.93551965,8 Z M20.0644804,8 C18.8740957,5.60465556 16.6479232,3.81488234 13.9719907,3.21670804 C14.7511055,4.27722486 15.3478386,5.96286383 15.6862493,8 L20.0644804,8 L20.0644804,8 Z M9.3349823,8 L14.6650177,8 C14.1428292,5.03217048 13.0819271,3 12,3 C10.9180729,3 9.85717082,5.03217048 9.3349823,8 L9.3349823,8 Z M12,22 C6.4771525,22 2,17.5228475 2,12 C2,6.4771525 6.4771525,2 12,2 C17.5228475,2 22,6.4771525 22,12 C22,17.5228475 17.5228475,22 12,22 Z" />
+      </symbol>
+    </defs>
+
+  </svg>
+
+  <main class="wrap">
+    <!-- HERO -->
+    <section class="hero" aria-label="Héros">
+      <div style="flex:1" class="hero-content">
+        <div class="hero-logo-container">
+
+          <img src="https://upcy-vs.ch/uploads/test/noct25_logo_88597a10.webp" alt="Nocturnus Gaming 2025"
+            class="hero-logo">
+        </div>
+        <h2 id="heroTitle">Nocturnus Games — 24h de TCG</h2>
+        <div class="meta" id="heroSub">Tournois, Jeu libre, Souper - Fondue chinoise</div>
+
+        <div class="cta">
+          <!-- The register button should be replaced by your shortcode on WP, or keep this button to open the modal for a generic signup -->
+          <button class="btn" id="openRegister">S'inscrire</button>
+          <a class="btn ghost" href="#tournaments">Voir les tournois</a>
+        </div>
+
+
+
+
+        <div class="quick" aria-hidden>
+          <div class="pill"><b>Date</b>15 novembre — 24h</div>
+          <div class="pill"><b>Lieu</b>RLC Totem — Sion</div>
+          <div class="pill"><b>Souper</b>CHF 20 (CHF 15 membres)</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAV TABS -->
+    <div class="tabs" role="tablist" aria-label="Navigation principale">
+      <!-- <button class="tab active" data-tab="overview">Aperçu</button> -->
+      <button class="tab" data-tab="tournaments">Tournois</button>
+      <button class="tab" data-tab="schedule">Programme</button>
+      <!-- <button class="tab" data-tab="guests">Stands & invités</button> -->
+      <button class="tab" data-tab="contact">Infos & contact</button>
+    </div>
+
+    <!-- OVERVIEW -->
+    <section id="overview">
+      <h3>Aperçu</h3>
+      <p class="lead">Nocturnus Games est un événement communautaire de jeux de cartes (Pokémon, Yu‑Gi‑Oh!, Magic, Weiss
+        Schwarz, Shadowverse Evolve, Wixoss...) — tournois, activités libres et grand souper. Inscription
+        requises pour les tournois et le souper.</p>
+      <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="jumpTournaments">S'inscrire / Voir tournois</button>
+        <a class="btn ghost" href="#contact">Plan & contact</a>
+      </div>
+    </section>
+
+    <!-- TOURNAMENTS -->
+    <section id="tournaments">
+      <h3>Tournois</h3>
+      <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+        <select id="filterGame"
+          style="padding:9px;border-radius:10px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.03)">
+          <option value="all">Tous</option>
+          <option value="PKM">Pokémon</option>
+          <option value="YGO">Yu-Gi-Oh!</option>
+          <option value="MTG">Magic</option>
+          <option value="ALT">Altered</option>
+          <option value="VGD">Cardfight! Vanguard</option>
+          <option value="WS">Weiss Schwarz</option>
+          <option value="SVE">Shadowverse</option>
+          <option value="WIX">Wixoss</option>
+          <option value="RIF">Riffbound</option>
+          <option value="OP">One Piece</option>
+          <option value="LOR">Disney Lorcana</option>
+          <option value="SW">Star Wars Unlimited</option>
+          <option value="SUP">Souper (Fondue Chinoise)</option>
+        </select>
+        <input id="searchT" type="search" placeholder="Rechercher..."
+          style="flex:1;padding:9px;border-radius:10px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.03)" />
+      </div>
+
+      <div class="t-grid" id="tourneyList" aria-live="polite">
+        <!-- Morning Tournaments -->
+
+
+
+
+
+
+
+
+        <article class="t-card" data-id="yugi-main" data-capacity="50" data-registered="0">
+          <div class="t-icon">YGO</div>
+          <div class="t-body">
+            <div class="t-game">Yu-Gi-Oh!</div>
+            <div class="t-name">Main Tournament</div>
+            <div class="t-info">
+              <span><svg width="16" height="16">
+                  <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>09:30</span>
+              <span><svg width="16" height="16">
+                  <use href="#icon-ticket" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>CHF 25</span>
+              <span class="t-capacity"><svg width="16" height="16">
+                  <use href="#icon-people" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>50 places</span>
+            </div>
+          </div>
+          <div class="t-actions">
+            <button class="small primary open-register" data-signup="yugi-main">S'inscrire</button>
+            <button class="small" onclick="toggleDetails(this)">Détails</button>
+          </div>
+          <div class="t-details">
+            <dl>
+              <dt>Format</dt>
+              <dd>Adanced</dd>
+              <dt>Rounds</dt>
+              <dd>5-6</dd>
+              <dt>Top</dt>
+              <dd>Top 8</dd>
+              <dt>Lots</dt>
+              <dd><i>Infos à venir</i></dd>
+              <dt>Infos complémentaires</dt>
+              <dd></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="t-card" data-id="mtg-cedh" data-capacity="12" data-registered="0">
+          <div class="t-icon">MTG</div>
+          <div class="t-body">
+            <div class="t-game">Magic The Gathering</div>
+            <div class="t-name">cEDH</div>
+            <div class="t-info">
+              <span><svg width="16" height="16">
+                  <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>09:30</span>
+              <span><svg width="16" height="16">
+                  <use href="#icon-ticket" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>CHF 15</span>
+              <span class="t-capacity"><svg width="16" height="16">
+                  <use href="#icon-people" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>12 places</span>
+            </div>
+          </div>
+          <div class="t-actions">
+            <button class="small primary open-register" data-signup="mtg-cedh">S'inscrire</button>
+            <button class="small" onclick="toggleDetails(this)">Détails</button>
+          </div>
+          <div class="t-details">
+            <dl>
+              <dt>Format</dt>
+              <dd>cEDH</dd>
+              <dt>Rounds</dt>
+              <dd>3 rondes BO1</dd>
+              <dt>Top</dt>
+              <dd>Sans top</dd>
+              <dt>Lots</dt>
+              <dd><i>Infos à venir</i></dd>
+              <dt>Infos complémentaires</dt>
+              <dd></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="t-card" data-id="riffbound" data-capacity="8" data-registered="0">
+          <div class="t-icon">RIF</div>
+          <div class="t-body">
+            <div class="t-game">Riftbound</div>
+            <div class="t-name">Riftbound</div>
+            <div class="t-info">
+              <span><svg width="16" height="16">
+                  <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>09:30</span>
+              <span><svg width="16" height="16">
+                  <use href="#icon-ticket" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>CHF 7</span>
+              <span class="t-capacity"><svg width="16" height="16">
+                  <use href="#icon-people" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>8 places</span>
+            </div>
+          </div>
+          <div class="t-actions">
+            <button class="small primary open-register" data-signup="riffbound">S'inscrire</button>
+            <button class="small" onclick="toggleDetails(this)">Détails</button>
+          </div>
+          <div class="t-details">
+            <dl>
+              <dt>Format</dt>
+              <dd></dd>
+              <dt>Rounds</dt>
+              <dd></dd>
+              <dt>Top</dt>
+              <dd></dd>
+              <dt>Lots</dt>
+              <dd><i>Infos à venir</i></dd>
+              <dt>Infos complémentaires</dt>
+              <dd></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="t-card" data-id="vanguard" data-capacity="8" data-registered="0">
+          <div class="t-icon">VGD</div>
+          <div class="t-body">
+            <div class="t-game">Cardfight! Vanguard</div>
+            <div class="t-name">Vanguard</div>
+            <div class="t-info">
+              <span><svg width="16" height="16">
+                  <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>10:00</span>
+              <span><svg width="16" height="16">
+                  <use href="#icon-ticket" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>CHF -</span>
+              <span class="t-capacity"><svg width="16" height="16">
+                  <use href="#icon-people" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>8 places</span>
+            </div>
+          </div>
+          <div class="t-actions">
+            <button class="small primary open-register" data-signup="vanguard">S'inscrire</button>
+            <button class="small" onclick="toggleDetails(this)">Détails</button>
+          </div>
+          <div class="t-details">
+            <dl>
+              <dt>Format</dt>
+              <dd></dd>
+              <dt>Rounds</dt>
+              <dd></dd>
+              <dt>Top</dt>
+              <dd></dd>
+              <dt>Lots</dt>
+              <dd><i>Infos à venir</i></dd>
+              <dt>Infos complémentaires</dt>
+              <dd></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="t-card" data-id="weiss-schwarz" data-capacity="8" data-registered="0">
+          <div class="t-icon">WS</div>
+          <div class="t-body">
+            <div class="t-game">Weiss Schwarz</div>
+            <div class="t-name">Weiss Schwarz</div>
+            <div class="t-info">
+              <span><svg width="16" height="16">
+                  <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>12:00</span>
+              <span><svg width="16" height="16">
+                  <use href="#icon-ticket" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>CHF 16</span>
+              <span class="t-capacity"><svg width="16" height="16">
+                  <use href="#icon-people" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>8 places</span>
+            </div>
+          </div>
+          <div class="t-actions">
+            <button class="small primary open-register" data-signup="weiss-schwarz">S'inscrire</button>
+            <button class="small" onclick="toggleDetails(this)">Détails</button>
+          </div>
+          <div class="t-details">
+            <dl>
+              <dt>Format</dt>
+              <dd></dd>
+              <dt>Rounds</dt>
+              <dd></dd>
+              <dt>Top</dt>
+              <dd></dd>
+              <dt>Lots</dt>
+              <dd><i>Infos à venir</i></dd>
+              <dt>Infos complémentaires</dt>
+              <dd></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="t-card" data-id="pokemon-standard" data-capacity="12" data-registered="0">
+          <div class="t-icon">PKM</div>
+          <div class="t-body">
+            <div class="t-game">Pokémon TCG</div>
+            <div class="t-name">Standard Tournament</div>
+            <div class="t-info">
+              <span><svg width="16" height="16">
+                  <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>13:00</span>
+              <span><svg width="16" height="16">
+                  <use href="#icon-ticket" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>CHF 15</span>
+              <span class="t-capacity"><svg width="16" height="16">
+                  <use href="#icon-people" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>12 places</span>
+            </div>
+          </div>
+          <div class="t-actions">
+            <button class="small primary open-register" data-signup="pokemon-standard">S'inscrire</button>
+            <button class="small" onclick="toggleDetails(this)">Détails</button>
+          </div>
+          <div class="t-details">
+            <dl>
+              <dt>Format</dt>
+              <dd>Standard</dd>
+              <dt>Rounds</dt>
+              <dd>3-4 rondes BO3</dd>
+              <dt>Top</dt>
+              <dd>Sans Top</dd>
+              <dt>Lots</dt>
+              <dd><i>Infos à venir</i></dd>
+              <dt>Infos complémentaires</dt>
+              <dd></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="t-card" data-id="one-piece" data-capacity="8" data-registered="0">
+          <div class="t-icon">OP</div>
+          <div class="t-body">
+            <div class="t-game">One Piece</div>
+            <div class="t-name">One Piece</div>
+            <div class="t-info">
+              <span><svg width="16" height="16">
+                  <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>13:00</span>
+              <span><svg width="16" height="16">
+                  <use href="#icon-ticket" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>CHF 12</span>
+              <span class="t-capacity"><svg width="16" height="16">
+                  <use href="#icon-people" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>8 places</span>
+            </div>
+          </div>
+          <div class="t-actions">
+            <button class="small primary open-register" data-signup="one-piece">S'inscrire</button>
+            <button class="small" onclick="toggleDetails(this)">Détails</button>
+          </div>
+          <div class="t-details">
+            <dl>
+              <dt>Format</dt>
+              <dd></dd>
+              <dt>Rounds</dt>
+              <dd></dd>
+              <dt>Top</dt>
+              <dd></dd>
+              <dt>Lots</dt>
+              <dd><i>Infos à venir</i></dd>
+              <dt>Infos complémentaires</dt>
+              <dd></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="t-card" data-id="yugi-release" data-capacity="12" data-registered="0">
+          <div class="t-icon">YGO</div>
+          <div class="t-body">
+            <div class="t-game">Yu-Gi-Oh!</div>
+            <div class="t-name">Release</div>
+            <div class="t-info">
+              <span><svg width="16" height="16">
+                  <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>14:15</span>
+              <span><svg width="16" height="16">
+                  <use href="#icon-ticket" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>CHF 15</span>
+              <span class="t-capacity"><svg width="16" height="16">
+                  <use href="#icon-people" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>12 places</span>
+            </div>
+          </div>
+          <div class="t-actions">
+            <button class="small primary open-register" data-signup="yugi-release">S'inscrire</button>
+            <button class="small" onclick="toggleDetails(this)">Détails</button>
+          </div>
+          <div class="t-details">
+            <dl>
+              <dt>Format</dt>
+              <dd>Release Deck</dd>
+              <dt>Rounds</dt>
+              <dd>4</dd>
+              <dt>Top</dt>
+              <dd>0</dd>
+              <dt>Lots</dt>
+              <dd><i>Infos à venir</i></dd>
+              <dt>Infos complémentaires</dt>
+              <dd></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="t-card" data-id="wixoss" data-capacity="8" data-registered="0">
+          <div class="t-icon">WIX</div>
+          <div class="t-body">
+            <div class="t-game">Wixoss</div>
+            <div class="t-name">Wixoss</div>
+            <div class="t-info">
+              <span><svg width="16" height="16">
+                  <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>14:30</span>
+              <span><svg width="16" height="16">
+                  <use href="#icon-ticket" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>CHF -</span>
+              <span class="t-capacity"><svg width="16" height="16">
+                  <use href="#icon-people" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>8 places</span>
+            </div>
+          </div>
+          <div class="t-actions">
+            <button class="small primary open-register" data-signup="wixoss">S'inscrire</button>
+            <button class="small" onclick="toggleDetails(this)">Détails</button>
+          </div>
+          <div class="t-details">
+            <dl>
+              <dt>Format</dt>
+              <dd></dd>
+              <dt>Rounds</dt>
+              <dd></dd>
+              <dt>Top</dt>
+              <dd></dd>
+              <dt>Lots</dt>
+              <dd><i>Infos à venir</i></dd>
+              <dt>Infos complémentaires</dt>
+              <dd></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="t-card" data-id="lorcana" data-capacity="8" data-registered="0">
+          <div class="t-icon">LOR</div>
+          <div class="t-body">
+            <div class="t-game">Disney Lorcana</div>
+            <div class="t-name">Lorcana</div>
+            <div class="t-info">
+              <span><svg width="16" height="16">
+                  <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>15:15</span>
+              <span><svg width="16" height="16">
+                  <use href="#icon-ticket" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>CHF 15</span>
+              <span class="t-capacity"><svg width="16" height="16">
+                  <use href="#icon-people" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>8 places</span>
+            </div>
+          </div>
+          <div class="t-actions">
+            <button class="small primary open-register" data-signup="lorcana">S'inscrire</button>
+            <button class="small" onclick="toggleDetails(this)">Détails</button>
+          </div>
+          <div class="t-details">
+            <dl>
+              <dt>Format</dt>
+              <dd></dd>
+              <dt>Rounds</dt>
+              <dd></dd>
+              <dt>Top</dt>
+              <dd></dd>
+              <dt>Lots</dt>
+              <dd><i>Infos à venir</i></dd>
+              <dt>Infos complémentaires</dt>
+              <dd></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="t-card" data-id="altered" data-capacity="10" data-registered="0">
+          <div class="t-icon">ALT</div>
+          <div class="t-body">
+            <div class="t-game">Altered</div>
+            <div class="t-name">Altered</div>
+            <div class="t-info">
+              <span><svg width="16" height="16">
+                  <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>16:30</span>
+              <span><svg width="16" height="16">
+                  <use href="#icon-ticket" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>CHF 15</span>
+              <span class="t-capacity"><svg width="16" height="16">
+                  <use href="#icon-people" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>10 places</span>
+            </div>
+          </div>
+          <div class="t-actions">
+            <button class="small primary open-register" data-signup="altered">S'inscrire</button>
+            <button class="small" onclick="toggleDetails(this)">Détails</button>
+          </div>
+          <div class="t-details">
+            <dl>
+              <dt>Format</dt>
+              <dd></dd>
+              <dt>Rounds</dt>
+              <dd></dd>
+              <dt>Top</dt>
+              <dd></dd>
+              <dt>Lots</dt>
+              <dd><i>Infos à venir</i></dd>
+              <dt>Infos complémentaires</dt>
+              <dd></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="t-card" data-id="shadowverse" data-capacity="8" data-registered="0">
+          <div class="t-icon">SVE</div>
+          <div class="t-body">
+            <div class="t-game">Shadowverse Evolve</div>
+            <div class="t-name">Shadowverse Evolve</div>
+            <div class="t-info">
+              <span><svg width="16" height="16">
+                  <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>17:00</span>
+              <span><svg width="16" height="16">
+                  <use href="#icon-ticket" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>CHF 16</span>
+              <span class="t-capacity"><svg width="16" height="16">
+                  <use href="#icon-people" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>8 places</span>
+            </div>
+          </div>
+          <div class="t-actions">
+            <button class="small primary open-register" data-signup="shadowverse">S'inscrire</button>
+            <button class="small" onclick="toggleDetails(this)">Détails</button>
+          </div>
+          <div class="t-details">
+            <dl>
+              <dt>Format</dt>
+              <dd></dd>
+              <dt>Rounds</dt>
+              <dd></dd>
+              <dt>Top</dt>
+              <dd></dd>
+              <dt>Lots</dt>
+              <dd><i>Infos à venir</i></dd>
+              <dt>Infos complémentaires</dt>
+              <dd></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="t-card" data-id="yugi-advanced" data-capacity="20" data-registered="0">
+          <div class="t-icon">YGO</div>
+          <div class="t-body">
+            <div class="t-game">Yu-Gi-Oh!</div>
+            <div class="t-name">Advanced</div>
+            <div class="t-info">
+              <span><svg width="16" height="16">
+                  <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>22:30</span>
+              <span><svg width="16" height="16">
+                  <use href="#icon-ticket" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>CHF 15</span>
+              <span class="t-capacity"><svg width="16" height="16">
+                  <use href="#icon-people" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>20 places</span>
+            </div>
+          </div>
+          <div class="t-actions">
+            <button class="small primary open-register" data-signup="yugi-advanced">S'inscrire</button>
+            <button class="small" onclick="toggleDetails(this)">Détails</button>
+          </div>
+          <div class="t-details">
+            <dl>
+              <dt>Format</dt>
+              <dd>Advanced</dd>
+              <dt>Rounds</dt>
+              <dd></dd>
+              <dt>Top</dt>
+              <dd></dd>
+              <dt>Lots</dt>
+              <dd><i>Infos à venir</i></dd>
+              <dt>Infos complémentaires</dt>
+              <dd></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="t-card" data-id="yugi-genesis" data-capacity="20" data-registered="0">
+          <div class="t-icon">YGO</div>
+          <div class="t-body">
+            <div class="t-game">Yu-Gi-Oh!</div>
+            <div class="t-name">Genesis</div>
+            <div class="t-info">
+              <span><svg width="16" height="16">
+                  <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>22:30</span>
+              <span><svg width="16" height="16">
+                  <use href="#icon-ticket" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>CHF 15</span>
+              <span class="t-capacity"><svg width="16" height="16">
+                  <use href="#icon-people" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>20 places</span>
+            </div>
+          </div>
+          <div class="t-actions">
+            <button class="small primary open-register" data-signup="yugi-genesis">S'inscrire</button>
+            <button class="small" onclick="toggleDetails(this)">Détails</button>
+          </div>
+          <div class="t-details">
+            <dl>
+              <dt>Format</dt>
+              <dd>Genesis</dd>
+              <dt>Rounds</dt>
+              <dd></dd>
+              <dt>Top</dt>
+              <dd></dd>
+              <dt>Lots</dt>
+              <dd><i>Infos à venir</i></dd>
+              <dt>Infos complémentaires</dt>
+              <dd></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="t-card" data-id="pokemon-glc" data-capacity="8" data-registered="0">
+          <div class="t-icon">PKM</div>
+          <div class="t-body">
+            <div class="t-game">Pokémon TCG</div>
+            <div class="t-name">Gyme Leader Challenge</div>
+            <div class="t-info">
+              <span><svg width="16" height="16">
+                  <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>22:30</span>
+              <span><svg width="16" height="16">
+                  <use href="#icon-ticket" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>CHF 7</span>
+              <span class="t-capacity"><svg width="16" height="16">
+                  <use href="#icon-people" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>8 places</span>
+            </div>
+          </div>
+          <div class="t-actions">
+            <button class="small primary open-register" data-signup="pokemon-glc">S'inscrire</button>
+            <button class="small" onclick="toggleDetails(this)">Détails</button>
+          </div>
+          <div class="t-details">
+            <dl>
+              <dt>Format</dt>
+              <dd>Gym Leader Challenge (GLC)</dd>
+              <dt>Rounds</dt>
+              <dd>3 rondes BO1</dd>
+              <dt>Top</dt>
+              <dd>Sans Top</dd>
+              <dt>Lots</dt>
+              <dd><i>Infos à venir</i></dd>
+              <dt>Infos complémentaires</dt>
+              <dd>Proxies couleur autorisées. <a href="https://gymleaderchallenge.com/" target="_blank">Informations sur le format Gym Leader Challenge</a></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="t-card" data-id="star-wars" data-capacity="8" data-registered="0">
+          <div class="t-icon">SW</div>
+          <div class="t-body">
+            <div class="t-game">Star Wars Unlimited</div>
+            <div class="t-name">Star Wars</div>
+            <div class="t-info">
+              <span><svg width="16" height="16">
+                  <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>22:30</span>
+              <span><svg width="16" height="16">
+                  <use href="#icon-ticket" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>CHF 7</span>
+              <span class="t-capacity"><svg width="16" height="16">
+                  <use href="#icon-people" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>8 places</span>
+            </div>
+          </div>
+          <div class="t-actions">
+            <button class="small primary open-register" data-signup="star-wars">S'inscrire</button>
+            <button class="small" onclick="toggleDetails(this)">Détails</button>
+          </div>
+          <div class="t-details">
+            <dl>
+              <dt>Format</dt>
+              <dd></dd>
+              <dt>Rounds</dt>
+              <dd></dd>
+              <dt>Top</dt>
+              <dd></dd>
+              <dt>Lots</dt>
+              <dd><i>Infos à venir</i></dd>
+              <dt>Infos complémentaires</dt>
+              <dd></dd>
+            </dl>
+          </div>
+        </article>
+
+        <article class="t-card" data-id="souper-fondue-chinoise" data-capacity="60" data-registered="0">
+          <div class="t-icon">SUP</div>
+          <div class="t-body">
+            <div class="t-game">Souper</div>
+            <div class="t-name">Fondue Chinoise</div>
+            <div class="t-info">
+              <span><svg width="16" height="16">
+                  <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>20:00</span>
+              <span><svg width="16" height="16">
+                  <use href="#icon-ticket" stroke="currentColor" stroke-width="2" fill="none" />
+                </svg>CHF 20</span>
+              <span class="t-capacity"><svg width="16" height="16">
+                  <use href="#icon-people" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>60 places</span>
+            </div>
+          </div>
+          <div class="t-actions">
+            <button class="small primary open-register" data-signup="souper-fondue-chinoise">S'inscrire</button>
+                    <button class="small" onclick="toggleDetails(this)">Détails</button>
+          </div>
+          <div class="t-details">
+            <dl>
+              <dt>Infos complémentaires</dt>
+              <dd>CHF 15 pour les membres de l'association, si inscrit pour un tournoi.</dd>
+            </dl>
+          </div>
+        </article>
+      </div>
+
+
+    </section>
+
+    <!-- SCHEDULE -->
+    <section id="schedule">
+      <h3>Programme (aperçu)</h3>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:10px">
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="min-width:72px;font-weight:700;color:var(--muted)">09:00</div>
+          <div>Ouverture des portes</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="min-width:72px;font-weight:700;color:var(--muted)">09:30</div>
+          <div>Début des tournois</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="min-width:72px;font-weight:700;color:var(--muted)">20:00</div>
+          <div>Souper - Fondue chinoise (inscription requise)</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="min-width:72px;font-weight:700;color:var(--muted)">22:30</div>
+          <div>Suite des tournois</div>
+        </div>
+        <div style="display:flex;gap:12px;align-items:flex-start">
+          <div style="min-width:72px;font-weight:700;color:var(--muted)">06:30</div>
+          <div>Petit-déjeuner</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUESTS -->
+    <section id="guests">
+      <h3>Stands & invités</h3>
+      <p class="lead">Vendeurs & animations prévues — <i>Infos à suivre</i></p>
+      <!-- <div class="guests" style="margin-top:10px">
+        <div class="guest"><strong>Birchler Cards & Collectibles</strong>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Singles, accessoires, sleeves</div>
+        </div>
+        <div class="guest"><strong>Geek Cavern</strong>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Jeux vidéo + challenge Mario Kart</div>
+        </div>
+        <div class="guest"><strong>La Boîte de Pandoure</strong>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Coin jeux de société</div>
+        </div>
+        <div class="guest"><strong>Wizards of the Rhône</strong>
+          <div style="color:var(--muted);font-size:13px;margin-top:6px">Tables MTG / formats spéciaux</div>
+        </div>
+      </div> -->
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <h3>Infos & contact</h3>
+      <p class="lead">Organisé par la TCG League Valaisanne au RLC Totem — Sion. Entrée visiteurs: gratuite.</p>
+
+      <div class="location-info">
+        <h4>Lieu</h4>
+        <p>RLC Totem<br>
+          Rue de Loèche 23<br>
+          1950 Sion</p>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-direction:column">
+          <a class="btn ghost" href="https://maps.google.com/?q=RLC+Totem+Sion" target="_blank" rel="noopener">
+            <svg width="16" height="16" style="margin-right:6px" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z" />
+              <circle cx="12" cy="9" r="2.5" />
+            </svg>
+            Voir sur Google Maps
+          </a>
+          <a class="btn ghost" href="https://tcg-vs.ch/" target="_blank" rel="noopener">
+            <svg width="16" height="16">
+                  <use href="#icon-web" stroke="none" stroke-width="2" fill="currentColor" />
+                </svg>
+            Page officielle
+          </a>
+          <a class="btn ghost" href="mailto:info@tcg-vs.ch">
+            <svg width="16" height="16" style="margin-right:6px" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <path d="M22 6l-10 7L2 6" />
+            </svg>
+            Contacter par email
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Réalisé par SSIT - 2025</div>
+    </footer>
+  </main>
+
+  <!-- Update modal structure -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">S'inscrire</h3>
+        <div id="modalMessage" style="color:var(--muted);font-size:13px;margin-top:6px">
+          Complétez le formulaire pour vous inscrire au tournoi ou au souper.
+        </div>
+        <button id="modalClose" type="button" class="modal-close" aria-label="Fermer">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4l8 8m0-8l-8 8" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-content">
+        <div id="modalForm" class="modal-form">
+          <!-- If you use the WP plugin shortcode, you would replace the content below with the shortcode output. -->
+          <!-- wp:post-content /-->
+          <!-- Example form output -->
+          <!-- <form id="wes-form-5" class="wes-event-form" method="post">
+            <input type="hidden" id="es_register_nonce" name="es_register_nonce" value="8bc8256e88"><input type="hidden"
+              name="_wp_http_referer" value="/?page_id=13"> <input type="hidden" name="event_id" value="5">
+            <input type="text" name="wes_hp" value=""
+              style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" tabindex="-1"
+              autocomplete="off">
+
+            <p>
+              <label for="wes_name_5">Full name</label><br>
+              <input id="wes_name_5" type="text" name="name" required="" placeholder="test1">
+            </p>
+
+            <p>
+              <label for="wes_email_5">Email</label><br>
+              <input id="wes_email_5" type="email" name="email" required="" placeholder="example@example.com">
+            </p>
+
+            <fieldset class="wes-ticket-options">
+              <legend>Ticket options</legend>
+
+              <p>
+                <label for="wes_ticket_5_test">
+                  <input id="wes_ticket_5_test" type="checkbox" name="ticket_keys[]" value="test" data-price="15.00"
+                    data-capacity="5" data-remaining="1" data-soldout="0">
+                  <strong>test</strong>
+                  — 15.00 <br><small>Places : 1 / 5</small>
+
+                  <br><small>test provision</small>
+                </label>
+              </p>
+              <p>
+                <label for="wes_ticket_5_test2">
+                  <input id="wes_ticket_5_test2" type="checkbox" name="ticket_keys[]" value="test2" data-price="10.00"
+                    data-capacity="6" data-remaining="1" data-soldout="0">
+                  <strong>test2</strong>
+                  — 10.00 <br><small>Places : 1 / 6</small>
+
+                  <br><small>test2 provision 2</small>
+                </label>
+              </p>
+
+            </fieldset>
+
+            <p>
+              <button type="submit" class="button button-primary wes-submit">subitch</button>
+            </p>
+
+            <div class="wes-form-message" aria-hidden="true"></div>
+          </form> -->
+          <!-- End of Example form output -->
+
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn ghost" id="modalCancel">Annuler</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>

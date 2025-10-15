@@ -22,6 +22,7 @@ class SettingsPage {
         register_setting( 'wes_settings_group', self::OPTION_KEY, array( __CLASS__, 'sanitize_settings' ) );
 
         add_settings_section( 'wes_main_section', __( 'General settings', 'wp-event-signup' ), '__return_false', 'wes-settings' );
+add_settings_field( 'show_availability', __( 'Show ticket availability on forms', 'wp-event-signup' ), array( __CLASS__, 'field_show_availability' ), 'wes-settings', 'wes_main_section' );
 
         add_settings_field( 'name_placeholder', __( 'Name placeholder', 'wp-event-signup' ), array( __CLASS__, 'field_name_placeholder' ), 'wes-settings', 'wes_main_section' );
         add_settings_field( 'email_placeholder', __( 'Email placeholder', 'wp-event-signup' ), array( __CLASS__, 'field_email_placeholder' ), 'wes-settings', 'wes_main_section' );
@@ -39,6 +40,7 @@ class SettingsPage {
         $output['name_placeholder'] = isset( $input['name_placeholder'] ) ? sanitize_text_field( $input['name_placeholder'] ) : '';
         $output['email_placeholder'] = isset( $input['email_placeholder'] ) ? sanitize_text_field( $input['email_placeholder'] ) : '';
         $output['submit_button_text'] = isset( $input['submit_button_text'] ) ? sanitize_text_field( $input['submit_button_text'] ) : '';
+$output['show_availability'] = ! empty( $input['show_availability'] ) ? 1 : 0;
 
         $output['confirmation_subject'] = isset( $input['confirmation_subject'] ) ? sanitize_text_field( $input['confirmation_subject'] ) : '';
         // allow some HTML in body but sanitize
@@ -55,6 +57,7 @@ class SettingsPage {
             'name_placeholder' => __( 'Full name', 'wp-event-signup' ),
             'email_placeholder' => __( 'Email address', 'wp-event-signup' ),
             'submit_button_text' => __( 'Register', 'wp-event-signup' ),
+            'show_availability' => 1, // show by default
             'confirmation_subject' => __( 'Registration confirmation', 'wp-event-signup' ),
             'confirmation_body' => "{registrant_name},\n\n" . __( "Thanks for registering for {event_name}.", 'wp-event-signup' ),
             'deletion_subject' => __( 'Registration cancelled', 'wp-event-signup' ),

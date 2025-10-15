@@ -109,39 +109,72 @@ class RestEndpoints extends WP_REST_Controller
         return true;
     }
 
-    public static function register_via_rest(WP_REST_Request $request)
+    public function register_via_rest(WP_REST_Request $request)
     {
         $event_id = (int) $request->get_param('event_id');
         $name = sanitize_text_field($request->get_param('name'));
         $email = sanitize_email($request->get_param('email'));
-        $ticket_key = sanitize_text_field($request->get_param('ticket_key'));
 
-        if (! $event_id || empty($name) || empty($email) || empty($ticket_key)) {
+        // Accept either 'ticket_key' or array 'ticket_keys'
+        $ticket_keys = array();
+        $tk = $request->get_param('ticket_keys');
+        if (! empty($tk)) {
+            $ticket_keys = array_map('sanitize_text_field', (array) $tk);
+        } elseif ($request->get_param('ticket_key')) {
+            $ticket_keys = array(sanitize_text_field($request->get_param('ticket_key')));
+        }
+
+        if (! $event_id || empty($name) || empty($email) || empty($ticket_keys)) {
             return new WP_Error('invalid_data', __('Missing required fields', 'wp-event-signup'), array('status' => 422));
         }
 
-        // Validate ticket
+        // Validate ticket keys
         $tickets = get_post_meta($event_id, 'wes_tickets', true);
         if (! is_array($tickets)) {
             $tickets = array();
         }
-
-        $found_ticket = null;
+        $tickets_lookup = array();
         foreach ($tickets as $t) {
-            if (isset($t['key']) && $t['key'] === $ticket_key) {
-                $found_ticket = $t;
-                break;
+            if (isset($t['key'])) {
+                $tickets_lookup[$t['key']] = $t;
             }
         }
 
-        if (! $found_ticket) {
-            return new WP_Error('invalid_ticket', __('Selected ticket option is invalid', 'wp-event-signup'), array('status' => 422));
+        $selected = array();
+        $total_price = 0.00;
+        foreach ($ticket_keys as $tk) {
+            if (! isset($tickets_lookup[$tk])) {
+                return new WP_Error('invalid_ticket', __('Selected ticket option is invalid', 'wp-event-signup'), array('status' => 422));
+            }
+            $selected[] = $tickets_lookup[$tk];
+            $total_price += floatval(isset($tickets_lookup[$tk]['price']) ? $tickets_lookup[$tk]['price'] : 0);
         }
 
         global $wpdb;
         $table = $wpdb->prefix . 'es_registrations';
 
+        // capacity checks
+        $sold_out_labels = array();
+        foreach ($ticket_keys as $tk) {
+            if (isset($tickets_lookup[$tk])) {
+                $cap = isset($tickets_lookup[$tk]['capacity']) ? intval($tickets_lookup[$tk]['capacity']) : 0;
+                if ($cap > 0) {
+                    $like = '%"' . $wpdb->esc_like($tk) . '"%';
+                    $sold = (int) $wpdb->get_var($wpdb->prepare("SELECT COUNT(*) FROM $table WHERE event_id = %d AND status = 'active' AND ( ticket_key = %s OR extra_meta LIKE %s )", $event_id, $tk, $like));
+                    if ($sold >= $cap) {
+                        $sold_out_labels[] = isset($tickets_lookup[$tk]['label']) ? $tickets_lookup[$tk]['label'] : $tk;
+                    }
+                }
+            }
+        }
 
+        if (! empty($sold_out_labels)) {
+            $msg = sprintf(_n('Ticket "%s" is sold out', 'Tickets "%s" are sold out', count($sold_out_labels), 'wp-event-signup'), implode('", "', $sold_out_labels));
+            return new WP_Error('sold_out', $msg, array('status' => 409));
+        }
+
+
+        
         // Honeypot check (REST clients can pass 'wes_hp' optionally)
         if (SpamProtection::is_honeypot_triggered($request->get_params())) {
             return new WP_Error('spam_detected', __('Spam detected', 'wp-event-signup'), array('status' => 422));
@@ -163,15 +196,17 @@ class RestEndpoints extends WP_REST_Controller
 
         $data = array(
             'event_id' => $event_id,
-            'ticket_key' => $found_ticket['key'],
-            'ticket_label' => $found_ticket['label'],
-            'price' => isset($found_ticket['price']) ? $found_ticket['price'] : 0.00,
+            'ticket_key' => isset($ticket_keys[0]) ? $ticket_keys[0] : '',
+            'ticket_label' => implode(', ', array_map(function ($t) {
+                return isset($t['label']) ? $t['label'] : '';
+            }, $selected)),
+            'price' => number_format($total_price, 2, '.', ''),
             'registrant_name' => $name,
             'registrant_email' => $email,
             'registration_time' => current_time('mysql', 1),
             'ip_address' => isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : '',
             'user_agent' => isset($_SERVER['HTTP_USER_AGENT']) ? sanitize_text_field(wp_unslash($_SERVER['HTTP_USER_AGENT'])) : '',
-            'extra_meta' => '',
+            'extra_meta' => wp_json_encode(array('selected_tickets' => $ticket_keys)),
             'status' => 'active',
             'confirmation_sent' => 0,
         );
@@ -185,14 +220,24 @@ class RestEndpoints extends WP_REST_Controller
         $data['id'] = $registration_id;
 
         // Send confirmation email
+        $preview_url = null;
         if (class_exists('\\EventSignup\\Email\\EmailManager')) {
-            \EventSignup\Email\EmailManager::send_confirmation($data);
-            $wpdb->update($table, array('confirmation_sent' => 1), array('id' => $registration_id));
+            $res = \EventSignup\Email\EmailManager::send_confirmation($data);
+            if (is_array($res) && ! empty($res['ok']) && ! empty($res['preview_url'])) {
+                $preview_url = $res['preview_url'];
+            } elseif (is_array($res) && ! empty($res['ok'])) {
+                $wpdb->update($table, array('confirmation_sent' => 1), array('id' => $registration_id));
+            }
         }
 
         do_action('es_registration_created', $data, $event_id);
 
-        $response = new WP_REST_Response(array('registration_id' => $registration_id), 201);
+        $payload = array('registration_id' => $registration_id);
+        if ($preview_url) {
+            $payload['preview_url'] = $preview_url;
+        }
+
+        $response = new WP_REST_Response($payload, 201);
         return $response;
     }
 }
