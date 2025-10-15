@@ -1,5 +1,9 @@
 <!-- wp:html -->
 
+<head>
+  <!--WP_HEAD-->
+</head>
+
 <body>
   <header>
     <div class="brand">
@@ -99,6 +103,23 @@
       <p class="lead">Nocturnus Games est un événement communautaire de jeux de cartes (Pokémon, Yu‑Gi‑Oh!, Magic, Weiss
         Schwarz, Shadowverse Evolve, Wixoss...) — tournois, activités libres et grand souper. Inscription
         requises pour les tournois et le souper.</p>
+
+      <!-- Add this inside the overview section, after the buttons div -->
+      <div class="carousel">
+        <div class="carousel-container">
+          <img src="https://tcg-vs.ch/wp-content/gallery/nocturnus-games-2023/2023-12-16-12.59.18.jpg"
+            alt="Nocturnus Games" class="carousel-img active">
+          <img src="https://tcg-vs.ch/wp-content/gallery/nocturnus-games-2022/2022-12-17-10.45.37.jpg"
+            alt="Nocturnus Games" class="carousel-img">
+          <img src="https://tcg-vs.ch/wp-content/gallery/nocturnus-games-2022/2022-12-17-17.51.12.jpg"
+            alt="Nocturnus Games" class="carousel-img">
+        </div>
+        <div class="carousel-dots">
+          <button class="dot active" data-index="0" aria-label="Image 1"></button>
+          <button class="dot" data-index="1" aria-label="Image 2"></button>
+          <button class="dot" data-index="2" aria-label="Image 3"></button>
+        </div>
+      </div>
       <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn" id="jumpTournaments">S'inscrire / Voir tournois</button>
         <a class="btn ghost" href="#contact">Plan & contact</a>
@@ -166,14 +187,17 @@
               <dt>Format</dt>
               <dd>Adanced</dd>
               <dt>Rounds</dt>
-              <dd>5-6</dd>
+              <dd><i>Infos à venir</i></dd>
               <dt>Top</dt>
-              <dd>Top 8</dd>
+              <dd><i>Infos à venir</i></dd>
               <dt>Lots</dt>
               <dd><i>Infos à venir</i></dd>
-              <dt>Infos complémentaires</dt>
+              <dt>Infos</dt>
               <dd></dd>
             </dl>
+            <div class="t-extra">
+              • Time-up: double loss sans temps additionnel.
+            </div>
           </div>
         </article>
 
@@ -203,14 +227,19 @@
               <dt>Format</dt>
               <dd>cEDH</dd>
               <dt>Rounds</dt>
-              <dd>3 rondes BO1</dd>
+              <dd>3 rondes BO1 60min</dd>
               <dt>Top</dt>
               <dd>Sans top</dd>
               <dt>Lots</dt>
-              <dd><i>Infos à venir</i></dd>
-              <dt>Infos complémentaires</dt>
+              <dd><i>Inscription: 1 booster. 1ère Place: Lotus Petal (ou mieux)</i></dd>
+              <dt>Infos</dt>
               <dd></dd>
             </dl>
+            <div class="t-extra">
+              • Proxys couleur autorisées.<br />
+              • Time-up: le joueur actif termine son tour.<br />
+              • La totalité des frais d'inscription sera reversée en lots.
+            </div>
           </div>
         </article>
 
@@ -238,16 +267,19 @@
           <div class="t-details">
             <dl>
               <dt>Format</dt>
-              <dd></dd>
+              <dd>Standard</dd>
               <dt>Rounds</dt>
-              <dd></dd>
+              <dd>3 Rondes BO3 60min</dd>
               <dt>Top</dt>
-              <dd></dd>
+              <dd> - </dd>
               <dt>Lots</dt>
-              <dd><i>Infos à venir</i></dd>
-              <dt>Infos complémentaires</dt>
+              <dd>Inscription: 1 booster</dd>
+              <dt>Infos</dt>
               <dd></dd>
             </dl>
+            <div class="t-extra">
+              • Time-up: sera défini au début du tournoi.
+            </div>
           </div>
         </article>
 
@@ -275,16 +307,19 @@
           <div class="t-details">
             <dl>
               <dt>Format</dt>
-              <dd></dd>
+              <dd>Standard</dd>
               <dt>Rounds</dt>
-              <dd></dd>
+              <dd>3 Rondes BO1 25min</dd>
               <dt>Top</dt>
-              <dd></dd>
+              <dd> - </dd>
               <dt>Lots</dt>
               <dd><i>Infos à venir</i></dd>
-              <dt>Infos complémentaires</dt>
+              <dt>Infos</dt>
               <dd></dd>
             </dl>
+            <div class="t-extra">
+              • Time-up: double loss sans temps additionnel.
+            </div>
           </div>
         </article>
 
@@ -312,16 +347,22 @@
           <div class="t-details">
             <dl>
               <dt>Format</dt>
-              <dd></dd>
+              <dd>Neo-Standard + Mix</dd>
               <dt>Rounds</dt>
-              <dd></dd>
+              <dd>3 Rondes BO1 35min</dd>
               <dt>Top</dt>
-              <dd></dd>
+              <dd> - </dd>
               <dt>Lots</dt>
-              <dd><i>Infos à venir</i></dd>
-              <dt>Infos complémentaires</dt>
+              <dd>Inscription: 2 boosters + lot de cartes promos</dd>
+              <dt>Infos</dt>
               <dd></dd>
             </dl>
+            <div class="t-extra">
+              • Liste des restrictions suivant la langue du deck utilisé. Traduction obligatoires pour les decks
+              japonais. <br />
+              • Time-up: double loss sans temps additionnel.
+            </div>
+
           </div>
         </article>
 
@@ -351,14 +392,18 @@
               <dt>Format</dt>
               <dd>Standard</dd>
               <dt>Rounds</dt>
-              <dd>3-4 rondes BO3</dd>
+              <dd>3 rondes BO3 50min</dd>
               <dt>Top</dt>
-              <dd>Sans Top</dd>
+              <dd> - </dd>
               <dt>Lots</dt>
-              <dd><i>Infos à venir</i></dd>
-              <dt>Infos complémentaires</dt>
+              <dd>Inscription: 2 boosters. 1ère place: 1 ETB</dd>
+              <dt>Infos</dt>
               <dd></dd>
             </dl>
+            <div class="t-extra">
+              • Règles de tournoi Standard officielles.<br />
+              • Time-up: 1 tour additionnel (max 10min).
+            </div>
           </div>
         </article>
 
@@ -386,16 +431,20 @@
           <div class="t-details">
             <dl>
               <dt>Format</dt>
-              <dd></dd>
+              <dd>Construit</dd>
               <dt>Rounds</dt>
-              <dd></dd>
+              <dd>3 Rondes BO1 35min</dd>
               <dt>Top</dt>
-              <dd></dd>
+              <dd> - </dd>
               <dt>Lots</dt>
-              <dd><i>Infos à venir</i></dd>
-              <dt>Infos complémentaires</dt>
+              <dd><i>Inscription: 1 double pack</i></dd>
+              <dt>Infos</dt>
               <dd></dd>
             </dl>
+            <div class="t-extra">
+              • Time-up: 3 tours, 5min. Le joueur avec 1) le plus de Vie 2) le plus de cartes dans son deck 3) le plus
+              de Personnages 4) le dernier qui a pioché dans sa Vie
+            </div>
           </div>
         </article>
 
@@ -403,7 +452,7 @@
           <div class="t-icon">YGO</div>
           <div class="t-body">
             <div class="t-game">Yu-Gi-Oh!</div>
-            <div class="t-name">Release</div>
+            <div class="t-name">Release Event - The Chronicles Deck</div>
             <div class="t-info">
               <span><svg width="16" height="16">
                   <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
@@ -423,16 +472,19 @@
           <div class="t-details">
             <dl>
               <dt>Format</dt>
-              <dd>Release Deck</dd>
+              <dd>Scellé - Deck de structure</dd>
               <dt>Rounds</dt>
-              <dd>4</dd>
+              <dd>4 Rondes BO3 50min</dd>
               <dt>Top</dt>
-              <dd>0</dd>
+              <dd> - </dd>
               <dt>Lots</dt>
-              <dd><i>Infos à venir</i></dd>
-              <dt>Infos complémentaires</dt>
+              <dd><i>Inscription: 1 deck de structure</i></dd>
+              <dt>Infos</dt>
               <dd></dd>
             </dl>
+            <div class="t-extra">
+              • Time-up: double loss sans temps additionnel.
+            </div>
           </div>
         </article>
 
@@ -460,16 +512,19 @@
           <div class="t-details">
             <dl>
               <dt>Format</dt>
-              <dd></dd>
+              <dd>Diva Selection</dd>
               <dt>Rounds</dt>
-              <dd></dd>
+              <dd>3 Rondes BO1 50min</dd>
               <dt>Top</dt>
-              <dd></dd>
+              <dd> - </dd>
               <dt>Lots</dt>
               <dd><i>Infos à venir</i></dd>
-              <dt>Infos complémentaires</dt>
+              <dt>Infos</dt>
               <dd></dd>
             </dl>
+            <div class="t-extra">
+              -
+            </div>
           </div>
         </article>
 
@@ -497,16 +552,19 @@
           <div class="t-details">
             <dl>
               <dt>Format</dt>
-              <dd></dd>
+              <dd>Core Construit</dd>
               <dt>Rounds</dt>
-              <dd></dd>
+              <dd>3 Rondes BO3 55min</dd>
               <dt>Top</dt>
-              <dd></dd>
+              <dd> - </dd>
               <dt>Lots</dt>
-              <dd><i>Infos à venir</i></dd>
-              <dt>Infos complémentaires</dt>
+              <dd>Inscription: 1 booster</dd>
+              <dt>Infos</dt>
               <dd></dd>
             </dl>
+            <div class="t-extra">
+              • Time-up: 5 tours, 10min. Le joueur avec le plus de victoire remporte le match, autrement égalité.
+            </div>
           </div>
         </article>
 
@@ -534,16 +592,21 @@
           <div class="t-details">
             <dl>
               <dt>Format</dt>
-              <dd></dd>
+              <dd>Expedition 1v1</dd>
               <dt>Rounds</dt>
-              <dd></dd>
+              <dd>3-4 Rondes BO1 30min</dd>
               <dt>Top</dt>
-              <dd></dd>
+              <dd> - </dd>
               <dt>Lots</dt>
-              <dd><i>Infos à venir</i></dd>
-              <dt>Infos complémentaires</dt>
+              <dd>Inscription: 2 booster + 2 pack promo</dd>
+              <dt>Infos</dt>
               <dd></dd>
             </dl>
+            <div class="t-extra">
+              • Proxy autorisées pour les cartes Uniques si possession en digital. <br />
+              • Time-up: Terminer la journée en cours, si toujours égalité concidérer être dans l'arène et comparer la
+              puissance totale. Temps maximum 5min. Double-loss si aucun vainqueur à la fin du temps additionnel.
+            </div>
           </div>
         </article>
 
@@ -571,16 +634,20 @@
           <div class="t-details">
             <dl>
               <dt>Format</dt>
-              <dd></dd>
+              <dd>Individual</dd>
               <dt>Rounds</dt>
-              <dd></dd>
+              <dd>3 Rondes BO1 30min</dd>
               <dt>Top</dt>
-              <dd></dd>
+              <dd> - </dd>
               <dt>Lots</dt>
-              <dd><i>Infos à venir</i></dd>
-              <dt>Infos complémentaires</dt>
+              <dd>Inscription: 2 boosters + lot de cartes promos</dd>
+              <dt>Infos</dt>
               <dd></dd>
             </dl>
+            <div class="t-extra">
+              • Proxy couleur autorisées.<br />
+              • Time-up: Double-loss sans temps additionnel.
+            </div>
           </div>
         </article>
 
@@ -610,14 +677,17 @@
               <dt>Format</dt>
               <dd>Advanced</dd>
               <dt>Rounds</dt>
-              <dd></dd>
+              <dd>5 Rondes BO3 50min</dd>
               <dt>Top</dt>
-              <dd></dd>
+              <dd> - </dd>
               <dt>Lots</dt>
               <dd><i>Infos à venir</i></dd>
-              <dt>Infos complémentaires</dt>
+              <dt>Infos</dt>
               <dd></dd>
             </dl>
+            <div class="t-extra">
+              • Time-up: Double-loss sans temps additionnel.
+            </div>
           </div>
         </article>
 
@@ -625,7 +695,7 @@
           <div class="t-icon">YGO</div>
           <div class="t-body">
             <div class="t-game">Yu-Gi-Oh!</div>
-            <div class="t-name">Genesis</div>
+            <div class="t-name">Genesys</div>
             <div class="t-info">
               <span><svg width="16" height="16">
                   <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
@@ -645,16 +715,19 @@
           <div class="t-details">
             <dl>
               <dt>Format</dt>
-              <dd>Genesis</dd>
+              <dd>Genesys</dd>
               <dt>Rounds</dt>
-              <dd></dd>
+              <dd>5 Rondes BO3 50min</dd>
               <dt>Top</dt>
               <dd></dd>
               <dt>Lots</dt>
               <dd><i>Infos à venir</i></dd>
-              <dt>Infos complémentaires</dt>
+              <dt>Infos</dt>
               <dd></dd>
             </dl>
+            <div class="t-extra">
+              • Time-up: Double-loss sans temps additionnel.
+            </div>
           </div>
         </article>
 
@@ -662,7 +735,7 @@
           <div class="t-icon">PKM</div>
           <div class="t-body">
             <div class="t-game">Pokémon TCG</div>
-            <div class="t-name">Gyme Leader Challenge</div>
+            <div class="t-name">Gym Leader Challenge</div>
             <div class="t-info">
               <span><svg width="16" height="16">
                   <use href="#icon-clock" stroke="currentColor" stroke-width="2" fill="none" />
@@ -684,14 +757,19 @@
               <dt>Format</dt>
               <dd>Gym Leader Challenge (GLC)</dd>
               <dt>Rounds</dt>
-              <dd>3 rondes BO1</dd>
+              <dd>3 Rondes BO1 30min</dd>
               <dt>Top</dt>
-              <dd>Sans Top</dd>
+              <dd> - </dd>
               <dt>Lots</dt>
-              <dd><i>Infos à venir</i></dd>
-              <dt>Infos complémentaires</dt>
-              <dd>Proxies couleur autorisées. <a href="https://gymleaderchallenge.com/" target="_blank">Informations sur le format Gym Leader Challenge</a></dd>
+              <dd>Inscription: 1 booster</dd>
+              <dt>Infos</dt>
+              <dd></dd>
             </dl>
+            <div class="t-extra">
+              • Proxy couleur autorisées.<br />
+              • <a href="https://gymleaderchallenge.com/" target="_blank">Informations sur
+                le format Gym Leader Challenge</a>
+            </div>
           </div>
         </article>
 
@@ -719,16 +797,20 @@
           <div class="t-details">
             <dl>
               <dt>Format</dt>
-              <dd></dd>
+              <dd>Premier</dd>
               <dt>Rounds</dt>
-              <dd></dd>
+              <dd>3 Rondes BO3 55min</dd>
               <dt>Top</dt>
-              <dd></dd>
+              <dd> - </dd>
               <dt>Lots</dt>
-              <dd><i>Infos à venir</i></dd>
-              <dt>Infos complémentaires</dt>
+              <dd>Inscription: 1 booster + 3 weekly pack</dd>
+              <dt>Infos</dt>
               <dd></dd>
             </dl>
+            <div class="t-extra">
+              • Time-up: Terminer le round en cours, puis jouer une dernière action. La partie se termine immédiatement.
+              Si pas de vainqueur, match nul.
+            </div>
           </div>
         </article>
 
@@ -751,13 +833,22 @@
           </div>
           <div class="t-actions">
             <button class="small primary open-register" data-signup="souper-fondue-chinoise">S'inscrire</button>
-                    <button class="small" onclick="toggleDetails(this)">Détails</button>
+            <button class="small" onclick="toggleDetails(this)">Détails</button>
           </div>
           <div class="t-details">
             <dl>
-              <dt>Infos complémentaires</dt>
-              <dd>CHF 15 pour les membres de l'association, si inscrit pour un tournoi.</dd>
+              <dt>Infos</dt>
+              <dd></dd>
             </dl>
+            <div class="t-extra">
+              <strong>• Inscription obligatoire avant le 10 novembre 2025.</strong><br />
+
+              • CHF 15 pour les membres de l'association, si inscrit pour un tournoi.<br />
+              • CHF 20 pour les non-membres ou sans inscription à un tournoi.<br />
+              • Boissons comprises (non-alcoolisé).<br />
+              • Viandes : ~ 250g/personne (bœuf, dinde).<br />
+              • Accompagnements : riz, salade, sauces.<br />
+            </div>
           </div>
         </article>
       </div>
@@ -832,9 +923,9 @@
             Voir sur Google Maps
           </a>
           <a class="btn ghost" href="https://tcg-vs.ch/" target="_blank" rel="noopener">
-            <svg width="16" height="16">
-                  <use href="#icon-web" stroke="none" stroke-width="2" fill="currentColor" />
-                </svg>
+            <svg width="16" height="16" style="margin-right:6px">
+              <use href="#icon-web" stroke="none" stroke-width="2" fill="currentColor" />
+            </svg>
             Page officielle
           </a>
           <a class="btn ghost" href="mailto:info@tcg-vs.ch">
@@ -873,66 +964,14 @@
         <div id="modalForm" class="modal-form">
           <!-- If you use the WP plugin shortcode, you would replace the content below with the shortcode output. -->
           <!-- wp:post-content /-->
-          <!-- Example form output -->
-          <!-- <form id="wes-form-5" class="wes-event-form" method="post">
-            <input type="hidden" id="es_register_nonce" name="es_register_nonce" value="8bc8256e88"><input type="hidden"
-              name="_wp_http_referer" value="/?page_id=13"> <input type="hidden" name="event_id" value="5">
-            <input type="text" name="wes_hp" value=""
-              style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;" tabindex="-1"
-              autocomplete="off">
-
-            <p>
-              <label for="wes_name_5">Full name</label><br>
-              <input id="wes_name_5" type="text" name="name" required="" placeholder="test1">
-            </p>
-
-            <p>
-              <label for="wes_email_5">Email</label><br>
-              <input id="wes_email_5" type="email" name="email" required="" placeholder="example@example.com">
-            </p>
-
-            <fieldset class="wes-ticket-options">
-              <legend>Ticket options</legend>
-
-              <p>
-                <label for="wes_ticket_5_test">
-                  <input id="wes_ticket_5_test" type="checkbox" name="ticket_keys[]" value="test" data-price="15.00"
-                    data-capacity="5" data-remaining="1" data-soldout="0">
-                  <strong>test</strong>
-                  — 15.00 <br><small>Places : 1 / 5</small>
-
-                  <br><small>test provision</small>
-                </label>
-              </p>
-              <p>
-                <label for="wes_ticket_5_test2">
-                  <input id="wes_ticket_5_test2" type="checkbox" name="ticket_keys[]" value="test2" data-price="10.00"
-                    data-capacity="6" data-remaining="1" data-soldout="0">
-                  <strong>test2</strong>
-                  — 10.00 <br><small>Places : 1 / 6</small>
-
-                  <br><small>test2 provision 2</small>
-                </label>
-              </p>
-
-            </fieldset>
-
-            <p>
-              <button type="submit" class="button button-primary wes-submit">subitch</button>
-            </p>
-
-            <div class="wes-form-message" aria-hidden="true"></div>
-          </form> -->
-          <!-- End of Example form output -->
-
+          <!--REGISTER_SHORTCODE-->
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn ghost" id="modalCancel">Annuler</button>
-        </div>
+
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn ghost" id="modalCancel">Annuler</button>
       </div>
     </div>
   </div>
-
+  <!--WP_FOOTER-->
 </body>
-
-</html>
